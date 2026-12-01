@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FIT B25 Level 2 representative election — rules, voting mechanics and nominees.">
+  <meta name="theme-color" content="#131b2e">
+  <title>FIT B25 · Level 2 Election</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>FIT <strong>B25</strong></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link is-active" href="#overview">Overview</a>
+        <a class="nav-link" href="#rules">Rules</a>
+        <a class="nav-link" href="#mechanics">Mechanics</a>
+        <a class="nav-link" href="#candidates">Candidates</a>
+        <a class="nav-link" href="#results">Results</a>
+      </div>
+      <a class="nav-vote" href="#vote">Vote <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="overview" class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Faculty of Information Technology · Level 2</p>
+          <h1 id="hero-title">Choose the team that leads <em>B25</em> forward.</h1>
+          <p class="hero-text">
+            Level 1 is behind us. Read the rules, meet the nominees and cast the
+            one vote that decides who represents our batch next.
+          </p>
+          <div class="hero-actions" id="vote">
+            <a class="btn btn-primary" id="vote-btn" href="#">Cast your vote <span aria-hidden="true">→</span></a>
+            <a class="btn btn-quiet" href="#mechanics">How voting works</a>
+          </div>
+          <p class="inline-note" id="vote-note" role="status" hidden></p>
+        </div>
+
+        <aside class="hero-card" aria-label="Election at a glance">
+          <div class="hero-card-head">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Voting window</span>
+          </div>
+          <p class="countdown" id="countdown">Dates to be announced</p>
+          <div class="hero-stats">
+            <div><strong data-stat="nominees">18</strong><span>nominees</span></div>
+            <div><strong data-stat="programmes">3</strong><span>programmes</span></div>
+            <div><strong>15</strong><span>seats</span></div>
+          </div>
+        </aside>
+      </div>
+      <div class="hero-foot" aria-hidden="true">
+        <span>01 · Overview</span><span>02 · Rules</span><span>03 · Mechanics</span><span>04 · Nominees</span>
+      </div>
+    </section>
+
+    <section id="rules" class="section wrap" aria-labelledby="rules-title">
+      <div class="section-head">
+        <p class="kicker">01 / Before you begin</p>
+        <h2 id="rules-title">Rules &amp; eligibility</h2>
+        <p>A fair election starts with everyone following the same rules. Read these before you open the form.</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <p><strong>Keep it private.</strong> The voting form is only for FIT B25 students. Do not share it with another batch or faculty.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="rule-card">
+          <span class="rule-number">01</span>
+          <h3>FIT B25 only</h3>
+          <p>Only currently enrolled B25 students of the Faculty of Information Technology may vote.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-number">02</span>
+          <h3>One vote per person</h3>
+          <p>Sign in with your Google Account to open the form. You may submit it only once.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-number">03</span>
+          <h3>Verify your identity</h3>
+          <p>Enter your correct index number and full name, and upload a clear photo of your student ID.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-number">04</span>
+          <h3>Zero tolerance</h3>
+          <p>Duplicate votes, false index numbers or incorrect details lead to immediate disqualification.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mechanics" class="section section-tint" aria-labelledby="mechanics-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">02 / How votes count</p>
+          <h2 id="mechanics-title">Voting mechanics</h2>
+          <p>The number of nominees does not always match the number of seats. Your vote decides who takes the remaining places and who becomes a main representative.</p>
+        </div>
+
+        <div class="mechanics-layout">
+          <div class="program-list">
+            <article class="program-card">
+              <div class="program-top">
+                <span class="program-code" data-degree="AI">AI</span>
+                <h3>Artificial Intelligence</h3>
+                <span class="vote-chip">Vote for 1</span>
+              </div>
+              <p>Both nominees already have a place. Your vote decides who becomes the <strong>Main AI Rep</strong>.</p>
+              <div class="seat-line">
+                <div class="seat-line-head"><span>All nominees</span><span>2 of 2 seats</span></div>
+                <div class="seat-track"><span class="seat-fill" style="--fill: 100%"></span></div>
+              </div>
+            </article>
+
+            <article class="program-card">
+              <div class="program-top">
+                <span class="program-code" data-degree="IT">IT</span>
+                <h3>Information Technology</h3>
+                <span class="vote-chip">2 men + 3 women</span>
+              </div>
+              <p>All five nominated men are guaranteed seats; your top two picks choose the <strong>Main Batch Rep</strong>, who also leads IT. Choose three of the five women.</p>
+              <div class="seat-line">
+                <div class="seat-line-head"><span>Men</span><span>5 of 5 seats</span></div>
+                <div class="seat-track"><span class="seat-fill" style="--fill: 100%"></span></div>
+              </div>
+              <div class="seat-line">
+                <div class="seat-line-head"><span>Women</span><span>3 of 5 seats</span></div>
+                <div class="seat-track"><span class="seat-fill" style="--fill: 60%"></span></div>
+              </div>
+            </article>
+
+            <article class="program-card">
+              <div class="program-top">
+                <span class="program-code" data-degree="ITM">ITM</span>
+                <h3>Information Technology &amp; Management</h3>
+                <span class="vote-chip">1 man + 2 women</span>
+              </div>
+              <p>All three nominated men are guaranteed seats; your single vote chooses the <strong>Main ITM Rep</strong>. Choose two of the three women.</p>
+              <div class="seat-line">
+                <div class="seat-line-head"><span>Men</span><span>3 of 3 seats</span></div>
+                <div class="seat-track"><span class="seat-fill" style="--fill: 100%"></span></div>
+              </div>
+              <div class="seat-line">
+                <div class="seat-line-head"><span>Women</span><span>2 of 3 seats</span></div>
+                <div class="seat-track"><span class="seat-fill" style="--fill: 66.7%"></span></div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="mechanics-aside">
+            <p class="aside-label">At a glance</p>
+            <h3>18 nominees.<br>15 seats.</h3>
+            <p class="aside-copy">Some seats are decided by your ranking, others are filled automatically. The bars show how many nominees compete for each group of seats.</p>
+            <div class="legend">
+              <span><i class="legend-swatch" aria-hidden="true"></i> Seats available</span>
+              <span><i class="legend-track" aria-hidden="true"></i> Nominees</span>
+            </div>
+            <a class="text-link" href="#candidates">See the nominees <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="candidates" class="section wrap" aria-labelledby="candidates-title">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="kicker">03 / Your choices</p>
+          <h2 id="candidates-title">Meet the nominees</h2>
+          <p>Eighteen people, three programmes. Filter the list to see who is running in your degree.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter candidates by programme">
+          <button class="filter is-active" type="button" data-filter="All" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="AI" aria-pressed="false">AI</button>
+          <button class="filter" type="button" data-filter="IT" aria-pressed="false">IT</button>
+          <button class="filter" type="button" data-filter="ITM" aria-pressed="false">ITM</button>
+        </div>
+      </div>
+      <div class="candidate-grid" id="candidate-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No nominees in this programme yet.</p>
+    </section>
+
+    <section id="results" class="wrap results" aria-labelledby="results-title">
+      <div>
+        <p class="kicker">04 / After the vote</p>
+        <h2 id="results-title">Results land here.</h2>
+        <p>Once voting closes, the official results will be published. Check back after the deadline.</p>
+      </div>
+      <a class="btn btn-outline" id="results-btn" href="#">View results <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-line">Let’s build a strong, active team for Level 2. Your vote matters.</p>
+      <p class="footer-meta">FIT B25 · Level 2 Representative Election · <a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>
