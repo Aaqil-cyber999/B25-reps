@@ -1,4 +1,4 @@
-/* FIT B25 election portal — all editable content lives here. */
+/* B25 election portal — all editable content lives here. */
 
 // Replace these placeholders before publishing.
 const election = {
@@ -30,61 +30,178 @@ const candidates = [
   { name: "Vishwa Madushanka",         index: "245073E", degree: "ITM", gender: "Male" }
 ];
 
-/* ---------- Candidate cards ---------- */
+const programs = [
+  {
+    id: "AI",
+    name: "Artificial Intelligence",
+    headline: "Vote for one. Decide the lead.",
+    body: "Both AI nominees are guaranteed a seat. The only question is who leads: your single vote decides the Main AI Rep.",
+    picks: 1,
+    groups: [
+      { label: "All nominees", nominated: 2, seats: 2, hint: "Vote for 1. The highest vote becomes Main AI Rep." }
+    ]
+  },
+  {
+    id: "IT",
+    name: "Information Technology",
+    headline: "Two votes decide the batch lead.",
+    body: "All five nominated men already have seats, so the men’s vote decides the Main Batch Rep — who also leads IT. Three of the five women join them.",
+    picks: 5,
+    groups: [
+      { label: "Men", nominated: 5, seats: 5, hint: "Vote for your top 2. The highest becomes Main Batch Rep." },
+      { label: "Women", nominated: 5, seats: 3, hint: "Vote for your top 3. Two nominees will not be selected." }
+    ]
+  },
+  {
+    id: "ITM",
+    name: "Information Technology & Management",
+    headline: "One pick for the lead. Two for the team.",
+    body: "All three nominated men are guaranteed seats, and the men’s vote decides the Main ITM Rep. Two of the three women complete the team.",
+    picks: 3,
+    groups: [
+      { label: "Men", nominated: 3, seats: 3, hint: "Vote for 1. The highest vote becomes Main ITM Rep." },
+      { label: "Women", nominated: 3, seats: 2, hint: "Vote for your top 2. One nominee will not be selected." }
+    ]
+  }
+];
 
-const grid = document.getElementById("candidate-grid");
-const emptyState = document.getElementById("empty-state");
-const filterButtons = Array.from(document.querySelectorAll(".filter"));
+/* ---------- Helpers ---------- */
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
 
 function initials(name) {
   return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
 }
 
-function makeCandidateCard(candidate) {
-  const card = document.createElement("article");
-  card.className = "candidate-card";
+/* ---------- Mechanics tabs ---------- */
 
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
+const tabs = Array.from(document.querySelectorAll(".mech-tab"));
+const tabList = document.querySelector(".mech-tabs");
+const mechPanel = document.getElementById("mech-panel");
+
+function renderMechanics(program) {
+  const nominees = program.groups.reduce((total, group) => total + group.nominated, 0);
+  const seats = program.groups.reduce((total, group) => total + group.seats, 0);
+
+  const copy = makeElement("div", "mech-copy");
+  copy.append(
+    makeElement("span", "program-label", program.name),
+    makeElement("h3", "", program.headline),
+    makeElement("p", "", program.body)
+  );
+
+  const facts = makeElement("dl", "mech-facts");
+  [["Nominees", nominees], ["Seats", seats], ["Your picks", program.picks]].forEach(([term, value]) => {
+    const row = document.createElement("div");
+    row.append(makeElement("dt", "", term), makeElement("dd", "", String(value)));
+    facts.append(row);
+  });
+  copy.append(facts);
+
+  const map = makeElement("div", "seat-map");
+  program.groups.forEach(group => {
+    const block = makeElement("div", "seat-group");
+    const head = makeElement("div", "seat-group-head");
+    head.append(
+      makeElement("span", "", group.label),
+      makeElement("span", "", `${group.seats} of ${group.nominated} seats`)
+    );
+
+    const dots = makeElement("div", "dots");
+    for (let i = 0; i < group.nominated; i += 1) {
+      const dot = makeElement("span", i < group.seats ? "dot is-filled" : "dot");
+      dot.style.setProperty("--i", i);
+      dots.append(dot);
+    }
+
+    block.append(head, dots, makeElement("p", "seat-hint", group.hint));
+    map.append(block);
+  });
+
+  mechPanel.replaceChildren(copy, map);
+  mechPanel.setAttribute("aria-labelledby", `tab-${program.id.toLowerCase()}`);
+}
+
+function selectProgram(id) {
+  const program = programs.find(item => item.id === id);
+  if (!program) return;
+
+  tabs.forEach(tab => {
+    const active = tab.dataset.program === id;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+
+  renderMechanics(program);
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => selectProgram(tab.dataset.program));
+});
+
+tabList.addEventListener("keydown", event => {
+  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+  event.preventDefault();
+  const current = tabs.findIndex(tab => tab.classList.contains("is-active"));
+  const next = (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[next].focus();
+  selectProgram(tabs[next].dataset.program);
+});
+
+selectProgram("AI");
+
+/* ---------- Roster ---------- */
+
+const rosterList = document.getElementById("roster-list");
+const emptyState = document.getElementById("empty-state");
+const filterButtons = Array.from(document.querySelectorAll(".filter"));
+
+function makeRosterRow(candidate, position) {
+  const row = makeElement("li", "roster-row");
+
+  const number = makeElement("span", "row-no", String(position + 1).padStart(2, "0"));
+
+  const person = makeElement("div", "row-person");
+  const avatar = makeElement("span", "avatar");
   avatar.dataset.degree = candidate.degree;
   avatar.setAttribute("aria-hidden", "true");
 
   if (candidate.photo) {
-    const img = document.createElement("img");
-    img.src = candidate.photo;
-    img.alt = "";
-    img.loading = "lazy";
-    img.addEventListener("error", () => {
-      avatar.textContent = initials(candidate.name);
-    });
-    avatar.appendChild(img);
+    const image = document.createElement("img");
+    image.src = candidate.photo;
+    image.alt = "";
+    image.loading = "lazy";
+    image.addEventListener("error", () => { avatar.textContent = initials(candidate.name); });
+    avatar.append(image);
   } else {
     avatar.textContent = initials(candidate.name);
   }
 
-  const degree = document.createElement("span");
-  degree.className = "candidate-degree";
+  const personText = makeElement("span", "person-text");
+  personText.append(
+    makeElement("span", "row-name", candidate.name),
+    makeElement("span", "row-sub", `${candidate.index} · ${candidate.gender}`)
+  );
+  person.append(avatar, personText);
+
+  const degree = makeElement("span", "degree-badge", candidate.degree);
   degree.dataset.degree = candidate.degree;
-  degree.textContent = `${candidate.degree} candidate`;
+  const index = makeElement("span", "row-index", candidate.index);
+  const gender = makeElement("span", "row-gender", candidate.gender);
 
-  const name = document.createElement("h3");
-  name.textContent = candidate.name;
-
-  const index = document.createElement("span");
-  index.className = "candidate-index";
-  index.textContent = candidate.index;
-
-  const gender = document.createElement("span");
-  gender.className = "candidate-gender";
-  gender.textContent = candidate.gender;
-
-  card.append(avatar, degree, name, index, gender);
-  return card;
+  row.append(number, person, degree, index, gender);
+  return row;
 }
 
-function renderCandidates(filter) {
-  const list = filter === "All" ? candidates : candidates.filter(c => c.degree === filter);
-  grid.replaceChildren(...list.map(makeCandidateCard));
+function renderRoster(filter) {
+  const list = filter === "All" ? candidates : candidates.filter(candidate => candidate.degree === filter);
+  rosterList.replaceChildren(...list.map(makeRosterRow));
   emptyState.hidden = list.length > 0;
 }
 
@@ -95,14 +212,21 @@ filterButtons.forEach(button => {
       other.classList.toggle("is-active", active);
       other.setAttribute("aria-pressed", String(active));
     });
-    renderCandidates(button.dataset.filter);
+    renderRoster(button.dataset.filter);
   });
 });
 
-renderCandidates("All");
+document.querySelectorAll(".filter-count").forEach(count => {
+  const key = count.dataset.count;
+  count.textContent = key === "All"
+    ? candidates.length
+    : candidates.filter(candidate => candidate.degree === key).length;
+});
 
 document.querySelector('[data-stat="nominees"]').textContent = candidates.length;
-document.querySelector('[data-stat="programmes"]').textContent = new Set(candidates.map(c => c.degree)).size;
+document.querySelector('[data-stat="programmes"]').textContent = new Set(candidates.map(candidate => candidate.degree)).size;
+
+renderRoster("All");
 
 /* ---------- Links ---------- */
 
@@ -146,13 +270,13 @@ function formatDuration(milliseconds) {
 function updateCountdown() {
   const now = Date.now();
   if (!opensAt && !closesAt) {
-    countdown.textContent = "Dates to be announced";
+    countdown.textContent = "Dates TBA";
   } else if (opensAt && now < opensAt) {
     countdown.textContent = `Opens in ${formatDuration(opensAt - now)}`;
   } else if (closesAt && now < closesAt) {
     countdown.textContent = `Closes in ${formatDuration(closesAt - now)}`;
   } else {
-    countdown.textContent = "Voting is closed";
+    countdown.textContent = "Voting closed";
   }
 }
 
