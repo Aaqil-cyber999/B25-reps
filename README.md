@@ -7,9 +7,12 @@ external CDN requests.
 ## Structure
 
 - `index.html` — hero, ticker, essentials bento, mechanics tabs, roster and results.
-- `styles.css` — dark editorial layout, typography and responsive rules.
-- `app.js` — election settings, programme mechanics, nominee roster, countdown and links.
+- `styles.css` — brown/beige palette, dark and light themes, typography and responsive rules.
+- `app.js` — election settings, theme toggle, programme mechanics, nominee roster, countdown and links.
 - `.nojekyll` — tells GitHub Pages to serve the files without Jekyll.
+
+The nav includes a light/dark switch. It follows the visitor's system preference
+on first visit and remembers their choice in `localStorage`.
 
 ## Run locally
 
@@ -28,7 +31,8 @@ Everything editable lives at the top of `app.js`:
 - `election.voteUrl` — paste the Google Form link. Until then the vote button
   explains that the link is not configured.
 - `election.opensAt` / `election.closesAt` — ISO dates such as
-  `2027-04-11T08:00:00`. Leave them empty to show `Dates TBA`.
+  `2027-04-11T08:00:00`. The current window is set to **2 December 2026,
+  8:00 AM–8:00 PM Sri Lanka time**. Leave the values empty to show `Dates TBA`.
 - `election.resultsUrl` — optional link to a results document or sheet.
 - `candidates` — replace the placeholder nominees with the real B25 list.
   Each entry has `name`, `index`, `degree` (`AI`, `IT` or `ITM`) and `gender`.
