@@ -4,8 +4,8 @@
 const election = {
   voteUrl: "",      // Google Form link
   resultsUrl: "",   // optional results sheet/document
-  opensAt: "",      // e.g. "2027-04-11T08:00:00"
-  closesAt: ""      // e.g. "2027-04-11T20:00:00"
+  opensAt: "2026-12-02T08:00:00+05:30",   // tomorrow, 8:00 AM Sri Lanka time
+  closesAt: "2026-12-02T20:00:00+05:30"   // tomorrow, 8:00 PM Sri Lanka time
 };
 
 // Placeholder nominees adapted from the B24 reference site.
@@ -77,6 +77,34 @@ function makeElement(tag, className, text) {
 function initials(name) {
   return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
 }
+
+/* ---------- Theme ---------- */
+
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const themeLabel = document.getElementById("theme-label");
+const metaTheme = document.getElementById("meta-theme");
+
+function applyTheme(theme, persist) {
+  const light = theme === "light";
+  root.dataset.theme = light ? "light" : "dark";
+  themeLabel.textContent = light ? "Dark" : "Light";
+  themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+  if (metaTheme) metaTheme.setAttribute("content", light ? "#f6efe4" : "#140f0b");
+
+  if (persist) {
+    try {
+      localStorage.setItem("b25-theme", light ? "light" : "dark");
+    } catch (error) {
+      /* Storage can be unavailable in private browsing; the theme still switches. */
+    }
+  }
+}
+
+applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
+themeToggle.addEventListener("click", () => {
+  applyTheme(root.dataset.theme === "light" ? "dark" : "light", true);
+});
 
 /* ---------- Mechanics tabs ---------- */
 
@@ -253,8 +281,30 @@ if (election.resultsUrl) {
 /* ---------- Countdown ---------- */
 
 const countdown = document.getElementById("countdown");
+const electionDate = document.getElementById("election-date");
 const opensAt = election.opensAt ? new Date(election.opensAt).getTime() : null;
 const closesAt = election.closesAt ? new Date(election.closesAt).getTime() : null;
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Colombo"
+});
+const timeFormat = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "Asia/Colombo"
+});
+
+if (opensAt && closesAt) {
+  electionDate.textContent = `${dateFormat.format(opensAt)} · ${timeFormat.format(opensAt)} – ${timeFormat.format(closesAt)}`;
+} else if (opensAt) {
+  electionDate.textContent = `${dateFormat.format(opensAt)} · from ${timeFormat.format(opensAt)}`;
+} else {
+  electionDate.hidden = true;
+}
 
 function formatDuration(milliseconds) {
   const total = Math.max(0, Math.floor(milliseconds / 1000));
