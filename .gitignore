@@ -1,0 +1,9 @@
+# Local previews and test output
+.preview-*.png
+.rendered.html
+
+# Local tooling
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
