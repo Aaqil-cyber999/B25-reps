@@ -3,38 +3,38 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #140f0b;
-  --bg-alt: #19130e;
-  --panel: #201811;
-  --panel-2: #261d15;
-  --text: #f4eadc;
-  --muted: #b19d89;
-  --line: rgba(244, 234, 220, 0.11);
-  --line-strong: rgba(244, 234, 220, 0.2);
-  --accent: #d9b58c;
-  --accent-strong: #e8c9a5;
+  --bg: #1c120b;
+  --bg-alt: #22170f;
+  --panel: #2a1d14;
+  --panel-2: #312319;
+  --text: #f4e9da;
+  --muted: #bda68d;
+  --line: rgba(244, 233, 218, 0.12);
+  --line-strong: rgba(244, 233, 218, 0.22);
+  --accent: #d6ad80;
+  --accent-strong: #e4c299;
   --accent-ink: #24160c;
   --on-accent: #24160c;
   --on-accent-muted: rgba(36, 22, 12, 0.64);
   --on-accent-line: rgba(36, 22, 12, 0.24);
   --on-accent-soft: rgba(36, 22, 12, 0.1);
-  --accent-soft: rgba(217, 181, 140, 0.13);
-  --header-bg: rgba(20, 15, 11, 0.82);
-  --glow: rgba(217, 181, 140, 0.08);
-  --pass-a: #241b13;
-  --pass-b: #16110d;
-  --seat-bg: #120e0a;
-  --avatar-bg: #2a2018;
+  --accent-soft: rgba(214, 173, 128, 0.14);
+  --header-bg: rgba(28, 18, 11, 0.84);
+  --glow: rgba(214, 173, 128, 0.1);
+  --pass-a: #34251a;
+  --pass-b: #1e140d;
+  --seat-bg: #1a110b;
+  --avatar-bg: #36261b;
   --ai: #cdb0e8;
   --ai-bg: rgba(205, 176, 232, 0.14);
   --it: #a9cee8;
   --it-bg: rgba(169, 206, 232, 0.14);
   --itm: #9cdec9;
   --itm-bg: rgba(156, 222, 201, 0.14);
-  --shadow: rgba(0, 0, 0, 0.42);
+  --shadow: rgba(0, 0, 0, 0.45);
   --ticker-border: rgba(0, 0, 0, 0.2);
-  --hover-fill: rgba(255, 255, 255, 0.035);
-  --word: rgba(244, 234, 220, 0.05);
+  --hover-fill: rgba(255, 255, 255, 0.04);
+  --word: rgba(244, 233, 218, 0.055);
   --radius: 20px;
   --max: 1200px;
   --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -43,28 +43,28 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f6efe4;
-  --bg-alt: #efe5d6;
-  --panel: #fbf7f0;
-  --panel-2: #f3eadc;
-  --text: #2a1c12;
-  --muted: #7c6755;
-  --line: rgba(42, 28, 18, 0.13);
-  --line-strong: rgba(42, 28, 18, 0.24);
-  --accent: #7a4b2d;
-  --accent-strong: #5f3620;
+  --bg: #f3e8d6;
+  --bg-alt: #ecdfca;
+  --panel: #fbf5ea;
+  --panel-2: #f3e8d6;
+  --text: #2b1c11;
+  --muted: #7a6250;
+  --line: rgba(43, 28, 17, 0.14);
+  --line-strong: rgba(43, 28, 17, 0.25);
+  --accent: #6f4328;
+  --accent-strong: #55301b;
   --accent-ink: #fbf5ea;
   --on-accent: #fbf5ea;
   --on-accent-muted: rgba(251, 245, 234, 0.7);
   --on-accent-line: rgba(251, 245, 234, 0.28);
   --on-accent-soft: rgba(251, 245, 234, 0.14);
-  --accent-soft: rgba(122, 75, 45, 0.14);
-  --header-bg: rgba(246, 239, 228, 0.86);
-  --glow: rgba(122, 75, 45, 0.06);
+  --accent-soft: rgba(111, 67, 40, 0.14);
+  --header-bg: rgba(243, 232, 214, 0.87);
+  --glow: rgba(111, 67, 40, 0.07);
   --pass-a: #fffaf2;
-  --pass-b: #f0e5d4;
-  --seat-bg: #f3eadc;
-  --avatar-bg: #eadfce;
+  --pass-b: #f0e2ce;
+  --seat-bg: #f3e8d6;
+  --avatar-bg: #eadbc6;
   --ai: #6d4f9c;
   --ai-bg: rgba(109, 79, 156, 0.12);
   --it: #2f6d96;
@@ -169,30 +169,23 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
 
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 11px;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: transparent;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
 }
-.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); background: var(--hover-fill); }
-.theme-toggle-icon {
-  width: 13px;
-  height: 13px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-}
-:root[data-theme="light"] .theme-toggle-icon { background: linear-gradient(90deg, transparent 50%, currentColor 50%); }
+.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); background: var(--hover-fill); transform: translateY(-1px); }
+.theme-icon { width: 18px; height: 18px; display: block; }
+.icon-moon { display: none; }
+:root[data-theme="light"] .icon-sun { display: none; }
+:root[data-theme="light"] .icon-moon { display: block; }
 
 .nav-cta {
   padding: 9px 16px;

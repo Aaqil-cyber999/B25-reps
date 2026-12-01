@@ -82,15 +82,14 @@ function initials(name) {
 
 const root = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
-const themeLabel = document.getElementById("theme-label");
 const metaTheme = document.getElementById("meta-theme");
 
 function applyTheme(theme, persist) {
   const light = theme === "light";
   root.dataset.theme = light ? "light" : "dark";
-  themeLabel.textContent = light ? "Dark" : "Light";
   themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
-  if (metaTheme) metaTheme.setAttribute("content", light ? "#f6efe4" : "#140f0b");
+  themeToggle.setAttribute("title", light ? "Switch to dark" : "Switch to light");
+  if (metaTheme) metaTheme.setAttribute("content", light ? "#f3e8d6" : "#1c120b");
 
   if (persist) {
     try {

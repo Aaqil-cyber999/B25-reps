@@ -1,6 +1,9 @@
 # Local previews and test output
 .preview-*.png
+.shot-*.png
 .rendered.html
+.qa.mjs
+.shots.mjs
 
 # Local tooling
 node_modules/
